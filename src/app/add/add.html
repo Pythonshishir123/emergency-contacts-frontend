@@ -1,0 +1,136 @@
+<!-- <div class="container mt-4">
+  <h2>Create Enterprise Emergency Contact</h2>
+  <form [formGroup]="form" (ngSubmit)="onSubmit()">
+    <div class="mb-3">
+      <label class="form-label">First Name</label>
+      <input type="text" class="form-control" formControlName="first_name" placeholder="Enter first name">
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Last Name</label>
+      <input type="text" class="form-control" formControlName="last_name" placeholder="Enter last name">
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Email Address</label>
+      <input type="email" class="form-control" formControlName="email" placeholder="Enter email address">
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Mobile Number</label>
+      <div class="input-group">
+        <select class="form-select" formControlName="country_code" style="max-width: 200px;">
+          <option value="+1">India (+91)</option> -->
+          <!-- Add more -->
+        <!-- </select>
+        <input type="text" class="form-control" formControlName="mobile_number" placeholder="Enter 10 digit mobile number">
+      </div>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Event Notification</label>
+      <div class="form-check">
+        <input class="form-check-input" type="radio" value="all" formControlName="event_notification" id="all">
+        <label class="form-check-label" for="all">All Organizational App Users</label>
+      </div>
+      <div class="form-check">
+        <input class="form-check-input" type="radio" value="groups" formControlName="event_notification" id="groups">
+        <label class="form-check-label" for="groups">Select Notification Groups</label>
+      </div>
+    </div>
+    <div class="mb-3" *ngIf="form.value.event_notification === 'groups'">
+      <label class="form-label">Notification Groups</label>
+      <input type="text" class="form-control" [(ngModel)]="selectedNotificationGroups" [ngModelOptions]="{standalone: true}" placeholder="Enter groups comma-separated">
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Event Types</label>
+      <div class="form-check form-check-inline" *ngFor="let type of eventTypes">
+        <input class="form-check-input" type="checkbox" [id]="type" (change)="toggleEventType(type, $event.target.checked)">
+        <label class="form-check-label" for="type">{{type}}</label>
+      </div>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Status</label>
+      <div class="form-check">
+        <input class="form-check-input" type="radio" [value]="true" formControlName="is_active" id="active">
+        <label class="form-check-label" for="active">Active</label>
+      </div>
+      <div class="form-check">
+        <input class="form-check-input" type="radio" [value]="false" formControlName="is_active" id="inactive">
+        <label class="form-check-label" for="inactive">Inactive</label>
+      </div>
+    </div>
+    <button type="submit" class="btn btn-primary" [disabled]="form.invalid">Submit</button>
+    <button type="button" class="btn btn-secondary ms-2" (click)="router.navigate(['/list'])">Cancel</button>
+  </form>
+</div> -->
+
+
+
+
+
+
+<div class="container mt-4">
+  <h2>Create Enterprise Emergency Contact</h2>
+  <form [formGroup]="form" (ngSubmit)="onSubmit()">
+    <div class="mb-3">
+      <label class="form-label">First Name</label>
+      <input type="text" class="form-control" formControlName="first_name" placeholder="Enter first name">
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Last Name</label>
+      <input type="text" class="form-control" formControlName="last_name" placeholder="Enter last name">
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Email Address</label>
+      <input type="email" class="form-control" formControlName="email" placeholder="Enter email address">
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Mobile Number</label>
+      <div class="input-group">
+        <select class="form-select" formControlName="country_code" style="max-width: 200px;">
+          <option value="+91">India (+91)</option>
+          <!-- Add more -->
+        </select>
+        <input type="text" class="form-control" formControlName="mobile_number" placeholder="Enter 10 digit mobile number">
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Event Notification</label>
+      <div class="form-check">
+        <input class="form-check-input" type="radio" value="all" formControlName="event_notification" id="all">
+        <label class="form-check-label" for="all">All Organizational App Users</label>
+      </div>
+      <div class="form-check">
+        <input class="form-check-input" type="radio" value="groups" formControlName="event_notification" id="groups">
+        <label class="form-check-label" for="groups">Select Notification Groups</label>
+      </div>
+    </div>
+
+    <div class="mb-3" *ngIf="form.value.event_notification === 'groups'">
+      <label class="form-label">Notification Groups</label>
+      <input type="text" class="form-control" [(ngModel)]="selectedNotificationGroups" [ngModelOptions]="{standalone: true}" placeholder="Enter groups comma-separated">
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Event Types</label>
+      <div class="form-check form-check-inline" *ngFor="let type of eventTypes; let i = index">
+        <input class="form-check-input" type="checkbox" [id]="'eventType' + i" [checked]="selectedEventTypes.includes(type)"
+               (change)="toggleEventType(type, $event.target.checked)">
+        <label class="form-check-label" [for]="'eventType' + i">{{ type }}</label>
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Status</label>
+      <div class="form-check">
+        <input class="form-check-input" type="radio" [value]="true" formControlName="is_active" id="active">
+        <label class="form-check-label" for="active">Active</label>
+      </div>
+      <div class="form-check">
+        <input class="form-check-input" type="radio" [value]="false" formControlName="is_active" id="inactive">
+        <label class="form-check-label" for="inactive">Inactive</label>
+      </div>
+    </div>
+
+    <button type="submit" class="btn btn-primary" [disabled]="form.invalid">Submit</button>
+    <button type="button" class="btn btn-secondary ms-2" (click)="router.navigate(['/list'])">Cancel</button>
+  </form>
+</div>
